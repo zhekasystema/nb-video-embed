@@ -1,0 +1,60 @@
+<!-- 01 iframe в div.video-container -->
+<div class="video-container"><iframe width="560" height="315" src="https://www.youtube.com/embed/AAAAAAAAA01" frameborder="0" allowfullscreen></iframe></div>
+<!-- 02 голый iframe nocookie, //-схема, с title -->
+<iframe title="Как промывать нос" src="//www.youtube-nocookie.com/embed/AAAAAAAAA02?rel=0"></iframe>
+<!-- 03 блок Gutenberg с iframe и подписью -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<iframe title="Ролик" width="500" height="281" src="https://www.youtube.com/embed/AAAAAAAAA03?feature=oembed" frameborder="0" allowfullscreen></iframe>
+</div><figcaption class="wp-element-caption">Подпись</figcaption></figure>
+<!-- 04 блок Gutenberg, внутри только ссылка (oEmbed не сработал) -->
+<figure class="wp-block-embed is-type-video is-provider-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=AAAAAAAAA04
+</div></figure>
+<!-- 05 ссылка в абзаце -->
+<p>https://www.youtube.com/watch?v=AAAAAAAAA05</p>
+<!-- 06 ссылка-якорь, текст = URL -->
+<p><a href="https://youtu.be/AAAAAAAAA06">https://youtu.be/AAAAAAAAA06</a></p>
+<!-- 07 shorts -->
+<p>https://www.youtube.com/shorts/AAAAAAAAA07</p>
+<!-- 08 live -->
+<p>https://www.youtube.com/live/AAAAAAAAA08?si=xyz</p>
+<!-- 09 watch с дополнительными параметрами, &amp; и &#038; -->
+<p>https://www.youtube.com/watch?feature=share&amp;v=AAAAAAAAA09&amp;t=30s</p>
+<p>https://www.youtube.com/watch?feature=share&#038;v=AAAAAAAAA10</p>
+<!-- 11 шорткод embed -->
+<p>[embed]https://youtu.be/AAAAAAAAA11[/embed]</p>
+<!-- 12 iframe внутри абзаца после wpautop -->
+<p><iframe src="https://www.youtube.com/embed/AAAAAAAAA12"></iframe></p>
+<!-- 13 span.embed-youtube -->
+<span class="embed-youtube" style="text-align:center; display:block;"><iframe src="https://www.youtube.com/embed/AAAAAAAAA13?version=3"></iframe></span>
+<!-- 14 вложенные обёртки -->
+<div class="video-container"><div class="fluid-width-video-wrapper"><iframe src="https://www.youtube.com/embed/AAAAAAAAA14"></iframe></div></div>
+<!-- 15 тот же ID повторно -->
+<p>https://youtu.be/AAAAAAAAA05</p>
+<!-- 16 m.youtube.com -->
+<p>https://m.youtube.com/watch?v=AAAAAAAAA16</p>
+
+<!-- НЕ ДОЛЖНО подмениться -->
+<!-- 20 ссылка внутри текста -->
+<p>Посмотрите https://youtu.be/BBBBBBBBB20 в тексте статьи.</p>
+<!-- 21 якорь с другим текстом -->
+<p><a href="https://youtu.be/BBBBBBBBB21">смотрите ролик</a></p>
+<!-- 22 Vimeo -->
+<iframe src="https://player.vimeo.com/video/123456789"></iframe>
+<!-- 23 плейлист (videoseries) -->
+<iframe src="https://www.youtube.com/embed/videoseries?list=PLxxxxxxxxxxxx"></iframe>
+<!-- 24 две ссылки в одном абзаце -->
+<p>https://youtu.be/BBBBBBBBB24 https://youtu.be/BBBBBBBBB25</p>
+<!-- 26 слишком короткий ID -->
+<p>https://youtu.be/abc</p>
+<!-- 27 ссылка внутри адреса другого сайта -->
+<p>https://example.com/redirect?u=https://youtu.be/BBBBBBBBB27</p>
+<!-- 28 жирный текст вокруг ссылки -->
+<p><strong>https://youtu.be/BBBBBBBBB28</strong></p>
+<!-- 29 страница канала и плейлиста -->
+<p>https://www.youtube.com/playlist?list=PLzzzzzzzzzzzz</p>
+<p>https://www.youtube.com/@somechannel</p>
+<!-- 30 Vimeo в блоке Gutenberg -->
+<figure class="wp-block-embed is-provider-vimeo"><div class="wp-block-embed__wrapper">
+https://vimeo.com/123456789
+</div></figure>

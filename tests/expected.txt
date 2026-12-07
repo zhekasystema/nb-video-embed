@@ -1,0 +1,31 @@
+# FOUND — ID, которые должны найтись (режим all). Режим basic: не находятся 04 (ссылка в figure) и 11 ([embed]); 03, 13, 14 находятся как голые iframe, но обёртки остаются.
+# Обёртки, <p> и подписи см. check.js.
+FOUND AAAAAAAAA01
+FOUND AAAAAAAAA02
+FOUND AAAAAAAAA03
+FOUND AAAAAAAAA04
+FOUND AAAAAAAAA05
+FOUND AAAAAAAAA06
+FOUND AAAAAAAAA07
+FOUND AAAAAAAAA08
+FOUND AAAAAAAAA09
+FOUND AAAAAAAAA10
+FOUND AAAAAAAAA11
+FOUND AAAAAAAAA12
+FOUND AAAAAAAAA13
+FOUND AAAAAAAAA14
+FOUND AAAAAAAAA16
+# Всего подмен в режиме all: 17 (с плейлистом 23) (ID 05 встречается дважды)
+COUNT_ALL 17
+# SKIP — ID/фрагменты, которые должны остаться в тексте нетронутыми
+SKIP BBBBBBBBB20
+SKIP BBBBBBBBB21
+SKIP BBBBBBBBB24
+SKIP BBBBBBBBB25
+SKIP BBBBBBBBB27
+SKIP BBBBBBBBB28
+SKIP_TEXT player.vimeo.com/video/123456789
+SKIP_TEXT https://youtu.be/abc
+SKIP_TEXT playlist?list=PLzzzzzzzzzzzz
+SKIP_TEXT @somechannel
+SKIP_TEXT https://vimeo.com/123456789

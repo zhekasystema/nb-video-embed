@@ -1,0 +1,82 @@
+/* NB Video Embed: статические правила. Переменные --nbve-* добавляет PHP. Специфичность выше типовых .entry-content button/img/a. */
+.nbve { margin: 1.4em 0; box-sizing: border-box; position: relative; }
+.nbve--max { max-width: var(--nbve-maxw); margin-left: auto; margin-right: auto; }
+.nbve--full { width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+
+.nbve button.nbve__play {
+	all: unset;
+	box-sizing: border-box;
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	aspect-ratio: var(--nbve-ratio);
+	max-height: var(--nbve-maxh);
+	padding: 16px;
+	color: #fff;
+	font: inherit;
+	text-align: center;
+	background: var(--nbve-bg);
+	border-radius: var(--nbve-radius);
+	box-shadow: var(--nbve-shadow);
+	cursor: pointer;
+}
+.nbve button.nbve__play:focus-visible { outline: 3px solid #fff; outline-offset: -6px; box-shadow: 0 0 0 3px #1a73e8, var(--nbve-shadow); }
+
+.nbve img.nbve__cover {
+	position: absolute; inset: 0; z-index: 0;
+	width: 100%; height: 100%; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0;
+	object-fit: var(--nbve-fit);
+}
+.nbve button.nbve__play.has-cover::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0, 0, 0, calc(var(--nbve-dim) * .36)), rgba(0, 0, 0, var(--nbve-dim))); }
+
+.nbve .nbve__icon, .nbve .nbve__title, .nbve .nbve__note { position: relative; z-index: 2; }
+
+.nbve .nbve__icon {
+	box-sizing: border-box; display: block; flex: none;
+	width: var(--nbve-bsize); height: var(--nbve-bsize);
+	background: var(--nbve-bbg); color: var(--nbve-bicon);
+	border-radius: var(--nbve-bradius);
+}
+.nbve .nbve__icon::after {
+	content: ""; position: absolute; top: 50%; left: 50%;
+	border-style: solid; border-color: transparent transparent transparent var(--nbve-bicon);
+	border-width: calc(var(--nbve-bsize) * .19) 0 calc(var(--nbve-bsize) * .19) calc(var(--nbve-bsize) * .32);
+	transform: translate(-38%, -50%);
+}
+.nbve button.nbve__play:hover .nbve__icon,
+.nbve button.nbve__play:focus-visible .nbve__icon { background: var(--nbve-bhover); }
+
+/* Кнопка-«таблетка»: текст внутри, треугольник слева. */
+.nbve--pill .nbve__icon {
+	display: inline-flex; align-items: center; gap: .6em; width: auto;
+	padding: 0 1.4em 0 1.1em; font-size: clamp(14px, calc(var(--nbve-bsize) * .28), 22px);
+	font-weight: 700; line-height: 1; white-space: nowrap;
+}
+.nbve--pill .nbve__icon::after {
+	position: static; flex: none; order: -1; transform: none;
+	border-width: .45em 0 .45em .75em;
+}
+
+.nbve .nbve__title { font-size: 18px; font-weight: 700; line-height: 1.3; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.nbve .nbve__note { font-size: var(--nbve-nsize); line-height: 1.4; color: var(--nbve-ncolor); max-width: 420px; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.nbve--note-bottom .nbve__note { position: absolute; left: 12px; right: 12px; bottom: 10px; max-width: none; }
+
+.nbve iframe {
+	display: block; width: 100%; max-width: 100%; height: auto; border: 0;
+	aspect-ratio: var(--nbve-ratio); max-height: var(--nbve-maxh);
+	border-radius: var(--nbve-radius); box-shadow: var(--nbve-shadow); background: #000;
+}
+.nbve .nbve__ns { display: block; padding: .6em 0; font-size: 14px; }
+.nbve-caption { margin: -.8em 0 1.4em; font-size: .9em; text-align: center; opacity: .8; }
+
+@media (max-width: 600px) {
+	.nbve button.nbve__play, .nbve iframe { aspect-ratio: var(--nbve-ratio-m); }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.nbve .nbve__icon { transition: background-color .15s ease; }
+}
